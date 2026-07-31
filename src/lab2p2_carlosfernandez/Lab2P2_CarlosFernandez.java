@@ -43,6 +43,7 @@ public class Lab2P2_CarlosFernandez {
                 boolean salir = false;
                 int Capital = 100;
                 int seleccion = 0;
+
                 do {
                     System.out.println("1. Agregar frutas (-20 lempiras)");
                     System.out.println("2. Ver Frutas");
@@ -75,7 +76,7 @@ public class Lab2P2_CarlosFernandez {
                                 }
 
                             } else {
-                                System.out.println("ERROR: ya no tiene capital ");
+                                System.out.println("ERROR: ya no tiene capital suficiente ");
                             }
 
                         }//FIN del case 1 
@@ -87,15 +88,49 @@ public class Lab2P2_CarlosFernandez {
 
                         }//FIN del case 2 
                         case 3 -> {
+                            Licuado licuado = new Licuado();
                             if (inventarioDeFrutas.size() < 3) {
                                 System.out.println("No tiene suficientes frutas para hacer un licuado");
                             } else {
-                                inventarioDeFrutas.get(0);
-                                inventarioDeFrutas.get(1);
-                                inventarioDeFrutas.get(2);
+                                double gramos1 = inventarioDeFrutas.get(0).getGramos();
+                                double gramos3 = inventarioDeFrutas.get(1).getGramos();
+                                double gramos2 = inventarioDeFrutas.get(2).getGramos();
+                                double gramosLC = gramos1 + gramos2 + gramos3;
+                                licuado.setGramos(gramosLC);
+                                licuado.setPrecio(gramosLC * 0.67);
+                                inventarioDeLicuados.add(licuado);
 
-                            }
+                                inventarioDeFrutas.remove(2);
+                                inventarioDeFrutas.remove(1);
+                                inventarioDeFrutas.remove(0);
+
+                            }//FIN if else validacion 
                         }//FIN del case 3
+                        case 4 -> {
+                            if (inventarioDeLicuados.isEmpty()) {
+                                System.out.println("No hay licuados para vender aun");
+                            } else {
+                                System.out.println("Se ha vendido el licuado 1");
+                                double Ganancia = inventarioDeLicuados.get(0).getPrecio();
+                                System.out.println("Ha ganado un total de: " + Ganancia + " lempiras");
+                                Capital += Ganancia;
+                                inventarioDeLicuados.remove(0);
+                            }
+                        }//FIN del case 4
+                        case 5 -> {
+                            System.out.println("Licuados en Existencia");
+                            for (Licuado inventarioDeLicuado : inventarioDeLicuados) {
+                                System.out.println(inventarioDeLicuado);
+                            }
+
+                        }//FIN del case 5
+                        case 6 -> {
+                            System.out.println("SALIENDO....");
+                            salir = true;
+                        }//
+                        default -> {
+                            System.out.println("Opcion no existe");
+                        }
                     }//FIN switch casa de frutas 
 
                 } while (!salir);
@@ -103,8 +138,81 @@ public class Lab2P2_CarlosFernandez {
             }//FIN del case 1
             case 2 -> {
                 System.out.println("======GRAFICADOR=======");
+                ArrayList<Categoria> categorias = new ArrayList<>();
+                boolean salir = false;
+                int eleccion = 0;
+                do {
+                    System.out.println("1. Crear Categoria");
+                    System.out.println("2. Eliminar Categoria");
+                    System.out.println("3. Aumentar Categoria");
+                    System.out.println("4. Graficar");
+                    System.out.println("5. Salir");
+                    System.out.println();
+
+                    System.out.print("Escoja la opcion que desee: ");
+                    eleccion = entrada.nextInt();
+                    entrada.nextLine();
+
+                    switch (eleccion) {
+
+                        case 1 -> {
+                            Categoria categoria = new Categoria();
+                            System.out.print("Ingrese el nombre: ");
+                            categoria.setNombre(entrada.nextLine().charAt(0));
+                            categorias.add(categoria);
+
+                        }//FIN del case 1;
+                        case 2 -> {
+
+                            if (categorias.isEmpty()) {
+                                System.out.println("No hay nada para eliminar ");
+                            } else {
+                                for (int indice = 0; indice < categorias.size(); indice++) {
+
+                                    System.out.println("No. " + indice + " Categoria " + categorias.get(indice).getNombre());
+                                }//FIN del for 
+                                System.out.println("Ingrese la Categoria que quiere eliminar: ");
+                                int indice = 0;
+                                indice = entrada.nextInt();
+
+                                if (indice > categorias.size()) {
+                                    categorias.remove(indice);
+                                    System.out.println("Categoria eliminada ");
+                                } else {
+                                    System.out.println("Ese indice no existe");
+                                }//FIN if else valida que el indice este adentro
+
+                            }//FIN if else revisa si el ArrayList esta vacio
+
+                        }//FIN de case 2 
+                        case 3 -> {
+                            for (int indice = 0; indice < categorias.size(); indice++) {
+                                categorias.get(indice).setValor(categorias.get(indice).getValor() + 1);
+                            }
+                        }//FIN del case 3 
+
+                        case 4 -> {
+                            for (int indice = 0; indice < categorias.size(); indice++) {
+                                System.out.println("Categoria "+categorias.get(indice).getNombre());
+                                for (int FOURLOKO = 0; FOURLOKO < categorias.get(indice).getValor(); FOURLOKO++) {
+                                    System.out.print("*");
+
+                                }
+                                System.out.println();
+                                
+                            }
+
+                        }//FIN del case 4 
+
+                    }//FIN del switch
+                } while (!salir);
+
                 soyElMenu(inventarioDeFrutas, inventarioDeLicuados);
             }//FIN del case 2
+            case 3 -> {
+                System.out.println("CERRANDO PROGRAMA.....");
+                return;
+            }
         }//FIN del switch general
     }//FIN metodo menu 
 

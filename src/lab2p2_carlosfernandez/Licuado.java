@@ -9,7 +9,7 @@ package lab2p2_carlosfernandez;
  * @author cdfer
  */
 public class Licuado {
-    
+
     private double gramos;
     private double precio;
 
@@ -33,7 +33,16 @@ public class Licuado {
         this.gramos = gramos;
         this.precio = precio;
     }
-    
-    
-    
+
+    public Licuado() {
+        this.gramos = 0;
+        this.precio = 0;
+
+    }
+
+    @Override
+    public String toString() {
+        return gramos + "   " + precio;
+    }
+
 }
