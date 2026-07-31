@@ -189,6 +189,7 @@ public class Lab2P2_CarlosFernandez {
                             for (int indice = 0; indice < categorias.size(); indice++) {
                                 categorias.get(indice).setValor(categorias.get(indice).getValor() + 1);
                             }
+                            System.out.println("Se aumento la Categoria ");
                         }//FIN del case 3 
 
                         case 4 -> {
